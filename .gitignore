@@ -1,0 +1,10 @@
+# virtual environment
+venv/
+.venv/
+# secrets and private account data
+.env
+instance/
+*.db
+# Python files made automatically
+__pycache__/
+*.pyc

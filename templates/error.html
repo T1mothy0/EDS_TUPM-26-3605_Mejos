@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ code }} {{ title }}{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>{{ code }} - {{ title }}</h2>
+    <p>{{ message }}</p>
+    <p class="actions">
+        <a class="btn" href="{{ url_for('home') }}">Go to Home</a>
+        {% if not current_user.is_authenticated %}
+            <a class="btn btn-light" href="{{ url_for('login') }}">Sign In</a>
+        {% endif %}
+    </p>
+</section>
+{% endblock %}

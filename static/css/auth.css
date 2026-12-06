@@ -1,0 +1,204 @@
+/* Animated Sign In, Sign Up and Sign Out pages (water and temperature theme) */
+
+.auth-page main {
+    position: relative;
+    min-height: 560px;
+    max-width: none;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b3b52 0%, #2a7ab0 70%, #5fb0d6 100%);
+    background-size: 100% 200%;
+    animation: sky 14s ease-in-out infinite alternate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px 80px;
+}
+.auth-page .flashes { position: relative; z-index: 3; width: 100%; max-width: 420px; }
+
+@keyframes sky {
+    from { background-position: 0 0; }
+    to   { background-position: 0 100%; }
+}
+
+/* ---- Water, waves and bubbles ---- */
+.water { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.wave {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 110px;
+}
+.wave-back  { fill: rgba(255, 255, 255, 0.22); animation: drift 16s linear infinite; }
+.wave-front { fill: rgba(236, 122, 28, 0.55);  animation: drift 10s linear infinite reverse; height: 80px; }
+@keyframes drift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+.bubble {
+    position: absolute;
+    bottom: -40px;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    animation: rise var(--t) ease-in infinite;
+    animation-delay: var(--d);
+}
+@keyframes rise {
+    0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+    15%  { opacity: 1; }
+    100% { transform: translateY(-620px) scale(1.15); opacity: 0; }
+}
+
+/* ---- Card ---- */
+.auth-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 24px 28px 22px;
+    border-top: 5px solid var(--orange);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+    text-align: center;
+    animation: card-in 0.9s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+@keyframes card-in {
+    from { opacity: 0; transform: translateY(40px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.auth-card h2 { margin: 8px 0 2px; color: var(--dark); }
+.auth-sub { margin: 0 0 14px; color: #6b6b60; }
+
+form .field { text-align: left; margin-bottom: 12px; }
+.auth-card label { display: block; font-weight: 600; margin-bottom: 3px; }
+.auth-card input[type="text"],
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+    width: 100%;
+    padding: 9px 10px;
+    font: inherit;
+    border: 1px solid var(--taupe);
+    background: #fff;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+.auth-card input:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(236, 122, 28, 0.3);
+}
+.auth-card .btn,
+.auth-card input[type="submit"] {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: var(--rust);
+    color: var(--grey);
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    text-align: center;
+}
+.auth-card .btn:hover,
+.auth-card input[type="submit"]:hover { background-color: var(--orange); }
+.field-error { display: block; color: #b3261e; font-size: 0.85rem; margin-top: 3px; }
+.auth-switch { margin: 6px 0 0; font-size: 0.92rem; }
+
+/* Fields slide in one after another */
+.step-1, .step-2, .step-3, .step-4, .step-5 {
+    animation: step-in 0.6s ease-out both;
+}
+.step-1 { animation-delay: 0.45s; }
+.step-2 { animation-delay: 0.65s; }
+.step-3 { animation-delay: 0.85s; }
+.step-4 { animation-delay: 1.05s; }
+.step-5 { animation-delay: 1.25s; }
+@keyframes step-in {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Button pulse (draws attention to the main action) */
+.btn-pulse { animation: pulse 2.4s ease-in-out 2s infinite; }
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(236, 122, 28, 0.55); }
+    50%      { box-shadow: 0 0 0 10px rgba(236, 122, 28, 0); }
+}
+
+/* ---- Sign In: thermometer whose mercury rises ---- */
+.thermo { width: 46px; height: 92px; }
+.thermo-tube  { fill: #fff; stroke: var(--dark); stroke-width: 3; }
+.thermo-fluid { fill: var(--orange); }
+.thermo-rise {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: mercury 3.2s ease-in-out infinite alternate;
+}
+@keyframes mercury {
+    from { transform: scaleY(0.25); }
+    to   { transform: scaleY(1); }
+}
+
+/* ---- Sign Up: falling drops ---- */
+.drops { height: 34px; display: flex; justify-content: center; gap: 14px; }
+.drops span {
+    width: 14px;
+    height: 14px;
+    background: var(--water);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    animation: drop 1.8s ease-in infinite;
+}
+.drops span:nth-child(2) { animation-delay: 0.3s; background: var(--orange); }
+.drops span:nth-child(3) { animation-delay: 0.6s; }
+@keyframes drop {
+    0%   { transform: translateY(-14px) rotate(-45deg); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translateY(26px) rotate(-45deg); opacity: 0; }
+}
+
+/* ---- Sign Out: check mark is drawn ---- */
+.check { width: 92px; height: 92px; }
+.check-ring {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 264;
+    stroke-dashoffset: 264;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    animation: draw 1s ease-out 0.4s forwards;
+}
+.check-mark {
+    fill: none;
+    stroke: var(--dark);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 80;
+    stroke-dashoffset: 80;
+    animation: draw 0.6s ease-out 1.3s forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.signout-card .step-1 { animation-delay: 1.7s; }
+.signout-card .step-2 { animation-delay: 1.95s; }
+.fade-bar { height: 4px; background: var(--grey); margin-top: 16px; overflow: hidden; }
+.fade-bar span {
+    display: block;
+    height: 100%;
+    background: var(--orange);
+    transform-origin: left;
+    animation: bar 3s ease-out 2.2s both;
+}
+@keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Less motion for people who ask for it: stop the endless loops, keep the one-time entrance */
+@media (prefers-reduced-motion: reduce) {
+    .wave, .bubble, .thermo-rise, .drops span, .btn-pulse, .auth-page main {
+        animation: none;
+    }
+}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Dataset | {{ project_title }}{% endblock %}
+{% block content %}
+<h2 class="page-title">Dataset and Analysis View</h2>
+
+<section class="panel">
+    <h3>Approved unique filter</h3>
+    <ul>
+        <li>Facilities kept: <strong>{{ facilities|join(', ') }}</strong></li>
+        <li>Sampling dates: <strong>{{ start }}</strong> to <strong>{{ end }}</strong></li>
+        <li>Pairing rule: an influent sample is matched to the next effluent sample of the same facility, 0 to {{ max_lag }} days later. Each effluent sample is used once.</li>
+        <li>Comparison groups: <strong>Cold (Nov&ndash;Mar)</strong> and <strong>Warm (Apr&ndash;Oct)</strong>, by the month of the influent sample.</li>
+    </ul>
+    {% if saved %}
+    <p>Pairs analyzed: <strong>{{ saved.stats.n_pairs }}</strong>.
+    {% for g in saved.stats.groups %}{{ g.group }}: <strong>n = {{ g.n }}</strong>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <h3>Cleaning log</h3>
+    {% if log %}
+    <div class="table-wrap">
+    <table>
+        <tr><th>Stage</th><th>Step</th><th>Count</th></tr>
+        {% for item in log %}
+        <tr><td>{{ item.stage }}</td><td>{{ item.message }}</td><td>{{ item.count }}</td></tr>
+        {% endfor %}
+    </table>
+    </div>
+    {% else %}
+    <p>No log yet. Press <em>Run Analysis</em> on the dashboard.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <h3>Cleaned-data preview (first 15 rows)</h3>
+    {% if clean_rows %}
+    <div class="table-wrap">
+    <table>
+        <tr>{% for c in clean_cols %}<th>{{ c }}</th>{% endfor %}</tr>
+        {% for row in clean_rows %}
+        <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+        {% endfor %}
+    </table>
+    </div>
+    <p class="note">Columns: Facility; original date text; sample type (IN = influent, EFF = effluent); air temperature (&deg;C); water temperature (&deg;C); row number in the Excel sheet; standardized date.</p>
+    {% else %}
+    <p>No cleaned data yet.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <h3>Matched influent/effluent pairs (first 20 rows)</h3>
+    {% if pair_rows %}
+    <div class="table-wrap">
+    <table>
+        <tr>{% for c in pair_cols %}<th>{{ c }}</th>{% endfor %}</tr>
+        {% for row in pair_rows %}
+        <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+        {% endfor %}
+    </table>
+    </div>
+    <p class="note">Delta_C = effluent &minus; influent temperature (&deg;C). Outlier_flag marks pairs outside the IQR limits; they were kept.</p>
+    {% else %}
+    <p>No pairs yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

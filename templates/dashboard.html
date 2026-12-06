@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | {{ project_title }}{% endblock %}
+{% block content %}
+<h2 class="page-title">Research Dashboard</h2>
+
+{% if not ready %}
+<section class="panel">
+    <p>No saved results were found. Press <strong>Run Analysis</strong> to run the data pipeline
+    for the approved dataset and filter.</p>
+    <form method="POST" action="{{ url_for('run_analysis_view') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn">Run Analysis</button>
+    </form>
+</section>
+{% else %}
+{% set stats = saved.stats %}
+{% set s = saved.summary %}
+{% set text = saved.interpretation %}
+{% set d = stats.descriptive[0] %}
+
+<section class="panel">
+    <h3>Project summary</h3>
+    <table class="info">
+        <tr><th>Project title</th><td>{{ project_title }}</td></tr>
+        <tr><th>Topic ID</th><td>{{ topic_id }} (Industrial Process and Waste, Effluent Cooling Rates)</td></tr>
+        <tr><th>Dataset source</th><td>{{ dataset_name }} (<a href="{{ dataset_url }}" target="_blank" rel="noopener">source page</a>)</td></tr>
+        <tr><th>Selected subset</th><td>Facilities: {{ facilities|join(', ') }}. Sampling dates {{ start }} to {{ end }}.</td></tr>
+        <tr><th>Observations analyzed</th><td>{{ stats.n_pairs }} matched influent/effluent pairs from {{ s.rows_after_clean }} cleaned sample rows ({{ stats.date_start }} to {{ stats.date_end }}).</td></tr>
+    </table>
+    <form method="POST" action="{{ url_for('run_analysis_view') }}" class="run-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn">Run Analysis</button>
+        <span class="hint">Runs the pipeline again from the original data file (about 10 seconds).</span>
+    </form>
+</section>
+
+<section class="cards">
+    <div class="card"><span class="card-label">Pairs analyzed</span><span class="card-value">{{ stats.n_pairs }}</span></div>
+    <div class="card"><span class="card-label">Mean &Delta;T</span><span class="card-value">{{ '%+.2f'|format(d.mean) }} &deg;C</span></div>
+    <div class="card"><span class="card-label">Median &Delta;T</span><span class="card-value">{{ '%+.2f'|format(d.median) }} &deg;C</span></div>
+    <div class="card"><span class="card-label">Std. deviation</span><span class="card-value">{{ '%.2f'|format(d.std) }} &deg;C</span></div>
+</section>
+
+<section class="panel">
+    <h3>Cleaning summary</h3>
+    <table>
+        <tr><th>Item</th><th>Count</th></tr>
+        <tr><td>Sample rows read (influent and effluent)</td><td>{{ s.rows_read }}</td></tr>
+        <tr><td>Date conversions failed</td><td>{{ s.date_failures }}</td></tr>
+        <tr><td>Dates with a typing-error year fixed</td><td>{{ s.date_fixes }}</td></tr>
+        <tr><td>Missing water temperature values (NM or blank)</td><td>{{ s.nm_values }}</td></tr>
+        <tr><td>Rows excluded by the facility and date filter</td><td>{{ s.filter_facility_removed + s.filter_date_removed }}</td></tr>
+        <tr><td>Rows removed: missing temperature</td><td>{{ s.missing_removed }}</td></tr>
+        <tr><td>Rows removed: temperature out of range</td><td>{{ s.invalid_removed }}</td></tr>
+        <tr><td>Duplicate rows removed</td><td>{{ s.duplicates_removed }}</td></tr>
+        <tr><td>Final row count after cleaning</td><td><strong>{{ s.rows_after_clean }}</strong></td></tr>
+        <tr><td>Influent rows without an effluent pair</td><td>{{ s.unpaired_in }}</td></tr>
+        <tr><td>Effluent rows without an influent pair</td><td>{{ s.unpaired_eff }}</td></tr>
+        <tr><td>Matched pairs used in the analysis</td><td><strong>{{ s.pairs }}</strong></td></tr>
+    </table>
+    <p class="note">The full step-by-step log and a cleaned-data preview are on the <a href="{{ url_for('dataset') }}">Dataset page</a>.</p>
+</section>
+
+<section class="panel">
+    <h3>Descriptive statistics</h3>
+    <div class="table-wrap">
+    <table>
+        <tr><th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>Std. dev. (&deg;C)</th><th>Variance (&deg;C&sup2;)</th><th>Skewness</th><th>Min</th><th>Max</th></tr>
+        {% for row in stats.descriptive %}
+        <tr>
+            <td>{{ row.variable }}</td><td>{{ row.n }}</td>
+            <td>{{ '%.2f'|format(row.mean) }}</td><td>{{ '%.2f'|format(row.median) }}</td>
+            <td>{{ '%.2f'|format(row.std) }}</td><td>{{ '%.2f'|format(row.variance) }}</td>
+            <td>{{ '%.2f'|format(row.skewness) }}</td>
+            <td>{{ '%.2f'|format(row.min) }}</td><td>{{ '%.2f'|format(row.max) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+    <p class="note">&Delta;T = effluent temperature &minus; influent temperature (&deg;C). Variance and standard deviation are <strong>sample</strong> values (ddof = 1).
+    Skewness is the Fisher-Pearson g1 (population moments). Missing values were removed before pairing.</p>
+    <p class="finding"><strong>Finding:</strong> {{ text.delta }}</p>
+    <p class="finding"><strong>Distribution:</strong> {{ text.distribution }}</p>
+    <p class="finding"><strong>Outliers:</strong> {{ text.outliers }}</p>
+</section>
+
+<section class="panel">
+    <h3>Group comparison: cold and warm sampling periods</h3>
+    <div class="table-wrap">
+    <table>
+        <tr><th>Group</th><th>n pairs</th><th>Mean &Delta;T (&deg;C)</th><th>Median (&deg;C)</th><th>Std. dev. (&deg;C)</th><th>Variance (&deg;C&sup2;)</th></tr>
+        {% for g in stats.groups %}
+        <tr><td>{{ g.group }}</td><td>{{ g.n }}</td><td>{{ '%+.2f'|format(g.mean) }}</td><td>{{ '%+.2f'|format(g.median) }}</td><td>{{ '%.2f'|format(g.std) }}</td><td>{{ '%.2f'|format(g.variance) }}</td></tr>
+        {% endfor %}
+    </table>
+    </div>
+    <p class="note">Groups come from the month of the influent sample: Nov&ndash;Mar is cold, Apr&ndash;Oct is warm.</p>
+    <p class="finding"><strong>Finding:</strong> {{ text.groups }}</p>
+
+    <h4>Summary by facility</h4>
+    <div class="table-wrap">
+    <table>
+        <tr><th>Facility</th><th>Pairs</th><th>Mean influent (&deg;C)</th><th>Mean effluent (&deg;C)</th><th>Mean &Delta;T (&deg;C)</th></tr>
+        {% for f in stats.facilities %}
+        <tr><td>{{ f.facility }}</td><td>{{ f.pairs }}</td><td>{{ '%.2f'|format(f.mean_influent_C) }}</td><td>{{ '%.2f'|format(f.mean_effluent_C) }}</td><td>{{ '%+.2f'|format(f.mean_delta_C) }}</td></tr>
+        {% endfor %}
+    </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Static graphs</h3>
+
+    <figure>
+        <img src="{{ url_for('research_file', folder='graphs', filename='graph1_histogram_delta_t.png', v=saved.stamp) }}"
+             alt="Histogram of temperature change from influent to effluent">
+        <figcaption><strong>Graph 1 &ndash; Histogram.</strong> Question: how large and how spread out is the temperature change from influent to effluent? Unit: &deg;C. n = {{ d.n }} pairs.</figcaption>
+        <p class="finding">{{ text.delta }} {{ text.distribution }}</p>
+    </figure>
+
+    <figure>
+        <img src="{{ url_for('research_file', folder='graphs', filename='graph2_boxplot_by_season.png', v=saved.stamp) }}"
+             alt="Boxplot of temperature change by sampling season">
+        <figcaption><strong>Graph 2 &ndash; Boxplot.</strong> Question: does the temperature change differ between cold (Nov&ndash;Mar) and warm (Apr&ndash;Oct) sampling periods? Unit: &deg;C. Green triangles are group means.</figcaption>
+        <p class="finding">{{ text.groups }}</p>
+    </figure>
+
+    <figure>
+        <img src="{{ url_for('research_file', folder='graphs', filename='graph3_scatter_delta_vs_air.png', v=saved.stamp) }}"
+             alt="Scatter plot of temperature change against air temperature">
+        <figcaption><strong>Graph 3 &ndash; Scatter plot.</strong> Question: is the temperature change associated with air temperature at sampling? Units: &deg;C on both axes.</figcaption>
+        <p class="finding">{{ text.correlation }}</p>
+    </figure>
+</section>
+
+<section class="panel">
+    <h3>Playable data animations</h3>
+    <p class="note">Use the Play/Pause button and the time bar under each video.</p>
+
+    <figure>
+        <video controls preload="metadata" width="800">
+            <source src="{{ url_for('research_file', folder='animations', filename='animation1_cumulative_pairs.mp4', v=saved.stamp) }}" type="video/mp4">
+            Your browser cannot play this video.
+        </video>
+        <figcaption><strong>Animation 1 &ndash; Pairs revealed in date order.</strong></figcaption>
+        <p class="finding">{{ text.animation1 }}</p>
+    </figure>
+
+    <figure>
+        <video controls preload="metadata" width="800">
+            <source src="{{ url_for('research_file', folder='animations', filename='animation2_by_facility.mp4', v=saved.stamp) }}" type="video/mp4">
+            Your browser cannot play this video.
+        </video>
+        <figcaption><strong>Animation 2 &ndash; One frame per facility.</strong></figcaption>
+        <p class="finding">{{ text.animation2 }}</p>
+    </figure>
+</section>
+
+<section class="panel">
+    <h3>Processing time and downloads</h3>
+    <table>
+        <tr><th>Stage</th><th>Time (seconds)</th></tr>
+        {% for name, seconds in saved.timing_seconds.items() %}
+        <tr><td>{{ name }}</td><td>{{ '%.3f'|format(seconds) }}</td></tr>
+        {% endfor %}
+    </table>
+    <p class="note">Measured on the last run for {{ s.rows_read }} rows read. The total includes writing the graphs and the two MP4 files.</p>
+    <p>Download tables:
+        <a href="{{ url_for('research_file', folder='tables', filename='pairs.csv') }}">pairs.csv</a> &middot;
+        <a href="{{ url_for('research_file', folder='tables', filename='descriptive_statistics.csv') }}">descriptive_statistics.csv</a> &middot;
+        <a href="{{ url_for('research_file', folder='tables', filename='group_comparison.csv') }}">group_comparison.csv</a> &middot;
+        <a href="{{ url_for('research_file', folder='tables', filename='cleaning_summary.csv') }}">cleaning_summary.csv</a>
+    </p>
+</section>
+{% endif %}
+{% endblock %}

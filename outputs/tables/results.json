@@ -1,0 +1,218 @@
+{
+  "stats": {
+    "descriptive": [
+      {
+        "n": 72,
+        "mean": 0.18374999999999997,
+        "median": 0.09999999999999987,
+        "std": 1.4985800203742172,
+        "variance": 2.245742077464789,
+        "min": -3.9000000000000004,
+        "max": 2.9000000000000004,
+        "range": 6.800000000000001,
+        "q1": -0.40000000000000036,
+        "q3": 1.1000000000000014,
+        "iqr": 1.5000000000000018,
+        "skewness": -0.5872499474947257,
+        "variable": "Temperature change (effluent - influent), C"
+      },
+      {
+        "n": 72,
+        "mean": 10.38,
+        "median": 10.295,
+        "std": 4.472439860954998,
+        "variance": 20.002718309859155,
+        "min": 2.0,
+        "max": 18.2,
+        "range": 16.2,
+        "q1": 6.65,
+        "q3": 14.05,
+        "iqr": 7.4,
+        "skewness": -0.1442601337066866,
+        "variable": "Influent temperature, C"
+      },
+      {
+        "n": 72,
+        "mean": 10.563750000000002,
+        "median": 11.45,
+        "std": 4.513063803489398,
+        "variance": 20.367744894366194,
+        "min": 2.2,
+        "max": 18.6,
+        "range": 16.400000000000002,
+        "q1": 6.475,
+        "q3": 14.2,
+        "iqr": 7.725,
+        "skewness": -0.1649098064881051,
+        "variable": "Effluent temperature, C"
+      },
+      {
+        "n": 72,
+        "mean": 8.881944444444445,
+        "median": 8.25,
+        "std": 9.626889079499295,
+        "variance": 92.67699334898279,
+        "min": -11.0,
+        "max": 26.0,
+        "range": 37.0,
+        "q1": 1.0,
+        "q3": 16.700000000000003,
+        "iqr": 15.700000000000003,
+        "skewness": 0.08596016611788268,
+        "variable": "Air temperature, C"
+      }
+    ],
+    "outliers": {
+      "rule": "IQR rule: below Q1 - 1.5*IQR or above Q3 + 1.5*IQR",
+      "lower_limit": -2.650000000000003,
+      "upper_limit": 3.350000000000004,
+      "flagged_count": 4
+    },
+    "correlation": {
+      "delta_vs_air": 0.07085752479356229,
+      "influent_vs_effluent": 0.9444102610016427,
+      "method": "Pearson r (linear relationship only; not causation)"
+    },
+    "groups": [
+      {
+        "n": 12,
+        "mean": -0.30833333333333335,
+        "median": -0.20000000000000018,
+        "std": 1.1301313948815732,
+        "variance": 1.2771969696969703,
+        "min": -3.000000000000001,
+        "max": 2.1000000000000005,
+        "range": 5.100000000000001,
+        "q1": -0.3999999999999999,
+        "q3": -0.07499999999999973,
+        "iqr": 0.3250000000000002,
+        "skewness": -0.38192153389247324,
+        "group": "Cold (Nov-Mar)"
+      },
+      {
+        "n": 60,
+        "mean": 0.2821666666666667,
+        "median": 0.2999999999999998,
+        "std": 1.5508970522464303,
+        "variance": 2.4052816666666668,
+        "min": -3.9000000000000004,
+        "max": 2.9000000000000004,
+        "range": 6.800000000000001,
+        "q1": -0.40000000000000036,
+        "q3": 1.1999999999999995,
+        "iqr": 1.5999999999999999,
+        "skewness": -0.7025181034787722,
+        "group": "Warm (Apr-Oct)"
+      }
+    ],
+    "group_difference_mean_C": 0.5905,
+    "facilities": [
+      {
+        "facility": "ASC",
+        "pairs": 10,
+        "mean_delta_C": 0.9799999999999998,
+        "mean_influent_C": 10.279999999999998,
+        "mean_effluent_C": 11.260000000000002
+      },
+      {
+        "facility": "ASF1",
+        "pairs": 8,
+        "mean_delta_C": 0.11250000000000004,
+        "mean_influent_C": 9.92,
+        "mean_effluent_C": 10.032499999999999
+      },
+      {
+        "facility": "ASF2",
+        "pairs": 9,
+        "mean_delta_C": 0.03333333333333336,
+        "mean_influent_C": 8.844444444444443,
+        "mean_effluent_C": 8.877777777777776
+      },
+      {
+        "facility": "ASF3",
+        "pairs": 9,
+        "mean_delta_C": 0.0999999999999999,
+        "mean_influent_C": 8.977777777777776,
+        "mean_effluent_C": 9.077777777777776
+      },
+      {
+        "facility": "RBC",
+        "pairs": 3,
+        "mean_delta_C": 1.5299999999999994,
+        "mean_influent_C": 8.863333333333335,
+        "mean_effluent_C": 10.393333333333333
+      },
+      {
+        "facility": "SBR1",
+        "pairs": 9,
+        "mean_delta_C": 0.4766666666666672,
+        "mean_influent_C": 10.262222222222222,
+        "mean_effluent_C": 10.738888888888889
+      },
+      {
+        "facility": "SBR2",
+        "pairs": 7,
+        "mean_delta_C": 0.6642857142857143,
+        "mean_influent_C": 12.62142857142857,
+        "mean_effluent_C": 13.285714285714286
+      },
+      {
+        "facility": "SBR3",
+        "pairs": 2,
+        "mean_delta_C": -0.8499999999999996,
+        "mean_influent_C": 11.55,
+        "mean_effluent_C": 10.7
+      },
+      {
+        "facility": "SBR4",
+        "pairs": 4,
+        "mean_delta_C": -2.125,
+        "mean_influent_C": 11.400000000000002,
+        "mean_effluent_C": 9.275
+      },
+      {
+        "facility": "SBR5",
+        "pairs": 3,
+        "mean_delta_C": -2.5333333333333337,
+        "mean_influent_C": 16.5,
+        "mean_effluent_C": 13.966666666666667
+      },
+      {
+        "facility": "TF",
+        "pairs": 8,
+        "mean_delta_C": 0.7000000000000001,
+        "mean_influent_C": 9.912500000000001,
+        "mean_effluent_C": 10.6125
+      }
+    ],
+    "n_pairs": 72,
+    "date_start": "2019-08-08",
+    "date_end": "2021-04-21"
+  },
+  "summary": {
+    "rows_read": 166,
+    "date_failures": 0,
+    "date_fixes": 1,
+    "nm_values": 9,
+    "filter_facility_removed": 0,
+    "filter_date_removed": 0,
+    "rows_after_filter": 166,
+    "missing_removed": 9,
+    "invalid_removed": 0,
+    "duplicates_removed": 0,
+    "rows_after_clean": 157,
+    "pairs": 72,
+    "unpaired_in": 6,
+    "unpaired_eff": 7,
+    "outliers": 4
+  },
+  "timing_seconds": {
+    "1 Load": 0.28860999998869374,
+    "2 Standardize": 0.019386300002224743,
+    "3 Filter": 0.0006841999711468816,
+    "4 Clean": 0.042422200029250234,
+    "5 Analyze": 0.006386999972164631,
+    "6 Visualize": 8.13188280002214,
+    "total": 8.48938059998909
+  }
+}

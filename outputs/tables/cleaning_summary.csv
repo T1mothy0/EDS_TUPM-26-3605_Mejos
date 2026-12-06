@@ -1,0 +1,17 @@
+stage,message,count,key
+Standardize,Sample rows read (IN and EFF),166,rows_read
+Standardize,Dates that could not be converted,0,date_failures
+Standardize,Year fixed in Excel row 47 (SBR1): 2029-10-10 -> 2019-10-10,1,
+Standardize,Dates with typing-error year fixed,1,date_fixes
+Standardize,Water temperature values not numeric (NM or blank),9,nm_values
+Filter,"Rows removed by facility filter (ASC, ASF1, ASF2, ASF3, TF, RBC, SBR1, SBR2, SBR3, SBR4, SBR5 kept)",0,filter_facility_removed
+Filter,Rows removed by date filter (2019-01-01 to 2021-12-31),0,filter_date_removed
+Filter,Rows kept after filter,166,rows_after_filter
+Clean,Rows removed: water temperature missing (not measured),9,missing_removed
+Clean,Rows removed: temperature outside 0.0 to 40.0 C,0,invalid_removed
+Clean,Rows removed: true duplicate records,0,duplicates_removed
+Clean,Rows kept after cleaning,157,rows_after_clean
+Clean,Influent/effluent pairs made (lag 0 to 3 days),72,pairs
+Clean,Influent rows without a pair,6,unpaired_in
+Clean,Effluent rows without a pair,7,unpaired_eff
+Analyze,Delta T outliers flagged (kept in the data),4,outliers

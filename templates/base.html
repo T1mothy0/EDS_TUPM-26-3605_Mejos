@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ project_title }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <header>
+        <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo"
+             onerror="this.style.display='none'">
+        <h1>{{ project_title }}</h1>
+        <p class="topic">Topic {{ topic_id }} &middot; Computer Programming 1 Final Project</p>
+    </header>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">Methodology</a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('dataset') }}">Dataset</a>
+            <span class="nav-right">
+                <span class="who">{{ current_user.email }}</span>
+                <form method="POST" action="{{ url_for('logout') }}" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="nav-button">Sign Out</button>
+                </form>
+            </span>
+        {% else %}
+            <span class="nav-right">
+                <a href="{{ url_for('login') }}">Sign In</a>
+                <a href="{{ url_for('register') }}">Sign Up</a>
+            </span>
+        {% endif %}
+    </nav>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flashes">
+                {% for category, msg in messages %}
+                    <p class="flash {{ category }}">{{ msg }}</p>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        {{ student_number }} &middot; Mejos &middot; Technological University of the Philippines Manila
+    </footer>
+</body>
+</html>

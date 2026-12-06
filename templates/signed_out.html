@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Signed Out | {{ project_title }}{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+{% block content %}
+{% include '_water.html' %}
+<section class="auth-card signout-card">
+    <svg class="check" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="check-ring" cx="50" cy="50" r="42"/>
+        <path class="check-mark" d="M30 52 L45 67 L72 36"/>
+    </svg>
+    <h2>You have been signed out</h2>
+    <p class="auth-sub step-1">Your session has ended. The research pages will ask you to sign in again.</p>
+    <p class="step-2"><a class="btn btn-pulse" href="{{ url_for('login') }}">Back to Sign In</a></p>
+    <div class="fade-bar" aria-hidden="true"><span></span></div>
+</section>
+{% endblock %}

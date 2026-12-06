@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Sign In | {{ project_title }}{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+{% block content %}
+{% include '_water.html' %}
+<section class="auth-card">
+    <svg class="thermo" viewBox="0 0 60 120" aria-hidden="true">
+        <rect x="22" y="8" width="16" height="78" rx="8" class="thermo-tube"/>
+        <circle cx="30" cy="94" r="18" class="thermo-tube"/>
+        <circle cx="30" cy="94" r="12" class="thermo-fluid"/>
+        <rect x="26" y="20" width="8" height="74" rx="4" class="thermo-fluid thermo-rise"/>
+    </svg>
+    <h2>Sign In</h2>
+    <p class="auth-sub">Open the {{ topic_id }} research dashboard</p>
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="field step-1">
+            {{ form.email.label }}
+            {{ form.email(placeholder='Enter your email', autocomplete='email') }}
+            {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+        <div class="field step-2">
+            {{ form.password.label }}
+            {{ form.password(placeholder='Enter your password', autocomplete='current-password') }}
+            {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+        <div class="field step-3">
+            {{ form.submit(class_='btn btn-pulse') }}
+        </div>
+    </form>
+    <p class="auth-switch step-4">No account yet? <a href="{{ url_for('register') }}">Sign Up</a></p>
+</section>
+{% endblock %}

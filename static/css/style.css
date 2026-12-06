@@ -1,0 +1,158 @@
+/* Base styles (from Activity 10, extended for the research application) */
+:root {
+    --light: #F8F8F8;
+    --dark: #44443B;
+    --orange: #EC7A1C;
+    --taupe: #9B806E;
+    --rust: #90462C;
+    --grey: #E6E4E0;
+    --water: #2a7ab0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background-color: var(--light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    color: var(--dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+header {
+    padding: 10px 16px;
+    background: var(--taupe);
+    text-align: center;
+    color: var(--dark);
+}
+header img { width: 80px; height: auto; }
+header h1 { margin: 6px 0 2px; font-size: 1.5rem; }
+header .topic { margin: 0; font-size: 0.9rem; }
+
+nav {
+    background-color: var(--dark);
+    color: var(--orange);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+}
+nav a {
+    color: var(--orange);
+    text-decoration: none;
+}
+nav a:hover { text-decoration: underline; color: #FFA500; }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.who { color: var(--grey); font-size: 0.9rem; }
+.inline-form { margin: 0; display: inline; }
+.nav-button {
+    background: none;
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    padding: 4px 12px;
+    cursor: pointer;
+    font: inherit;
+}
+.nav-button:hover { background: var(--orange); color: var(--dark); }
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 0.85rem;
+    color: var(--taupe);
+}
+
+/* Buttons (from Activity 10) */
+button, .btn {
+    background-color: var(--rust);
+    color: var(--grey);
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+    display: inline-block;
+}
+button:hover, .btn:hover { background-color: var(--orange); }
+.btn-light { background: var(--grey); color: var(--dark); }
+.btn-light:hover { color: var(--light); }
+.nav-button:hover { background-color: var(--orange); }
+
+/* Flash messages */
+.flashes { margin-bottom: 14px; }
+.flash {
+    padding: 10px 14px;
+    margin: 0 0 8px;
+    border-left: 5px solid var(--taupe);
+    background: var(--grey);
+}
+.flash.error { border-color: #b3261e; color: #8c1d18; background: #fbeae9; }
+.flash.success { border-color: #2e7d32; color: #1f5a23; background: #e8f4e9; }
+
+/* Content */
+.page-title { margin: 8px 0 14px; }
+.panel {
+    background: #fff;
+    border: 1px solid var(--grey);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+}
+.panel h3 { margin-top: 0; color: var(--rust); }
+.panel h4 { margin-bottom: 6px; }
+.meta { color: var(--taupe); }
+.actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+.note { font-size: 0.88rem; color: #6b6b60; }
+.hint { font-size: 0.88rem; color: #6b6b60; margin-left: 10px; }
+.run-form { margin-top: 14px; }
+.finding {
+    background: #f4f1ee;
+    border-left: 4px solid var(--orange);
+    padding: 8px 12px;
+    margin: 10px 0;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.card {
+    background: var(--dark);
+    color: var(--light);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+}
+.card-label { color: var(--grey); font-size: 0.85rem; }
+.card-value { color: var(--orange); font-size: 1.6rem; font-weight: 600; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--grey); padding: 6px 10px; text-align: left; }
+th { background: #f0ece8; }
+table.info th { width: 190px; }
+
+/* Figures */
+figure { margin: 0 0 22px; }
+figure img, figure video { max-width: 100%; height: auto; border: 1px solid var(--grey); }
+figcaption { font-size: 0.92rem; margin: 6px 0; }
+
+a { color: var(--rust); }
+a:hover { color: var(--orange); }
+
+@media (max-width: 600px) {
+    header h1 { font-size: 1.2rem; }
+    .nav-right { margin-left: 0; }
+}

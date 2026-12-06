@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Methodology | {{ project_title }}{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Methodology</h2>
+
+    <h3>Dataset source</h3>
+    <p><strong>{{ dataset_name }}</strong><br>
+    Source page: <a href="{{ dataset_url }}" target="_blank" rel="noopener">{{ dataset_url }}</a><br>
+    License: {{ license }}.<br>
+    The file holds measured influent (IN) and effluent (EFF) samples from small
+    package plants, with water temperature, air temperature, facility code and
+    sampling date.</p>
+
+    <h3>Processing steps</h3>
+    <ol>
+        <li><strong>Load</strong> the Excel sheet and check that the required columns exist.</li>
+        <li><strong>Standardize</strong> dates (text, Excel dates and Excel serial numbers) and numbers. "NM" (not measured) becomes a missing value. A year typed after the last valid year is fixed from the neighbouring rows of the same plant.</li>
+        <li><strong>Filter</strong> with the approved unique filter: facilities {{ facilities|join(', ') }}, sampling dates {{ start }} to {{ end }}.</li>
+        <li><strong>Clean</strong> by removing missing and out-of-range temperatures and true duplicates, then matching each influent sample to the next effluent sample of the same plant, 0 to {{ max_lag }} days later, using each effluent sample once.</li>
+        <li><strong>Analyze</strong> with NumPy: count, mean, median, sample standard deviation and variance, skewness, range, IQR, IQR outlier rule, Pearson correlation and a cold/warm group comparison.</li>
+        <li><strong>Visualize</strong> three static graphs and two MP4 animations from the same analysis data.</li>
+        <li><strong>Present</strong> the results in the protected pages of this application.</li>
+        <li><strong>Export</strong> the cleaned data, numerical tables, graphs and animations.</li>
+    </ol>
+
+    <h3>Application features</h3>
+    <ul>
+        <li>Animated Sign Up, Sign In and Sign Out pages with form validation and CSRF protection.</li>
+        <li>Passwords are stored as hashes. Research pages and output files need a signed-in session.</li>
+        <li>A <em>Run Analysis</em> button on the dashboard runs the pipeline again.</li>
+    </ul>
+
+    <h3>Limitations</h3>
+    <ul>
+        <li>The sample is small, with only a few pairs for some plants. The cold-season group is much smaller than the warm-season group.</li>
+        <li>Samples were taken on separate days, and flow or retention time is not in the data. Results are temperature differences in &deg;C, not cooling rates per hour.</li>
+        <li>The effluent sample is sometimes taken a day after the influent sample, so the pair may not describe exactly the same water.</li>
+        <li>Statistical associations do not show cause and effect. A statistical outlier is not automatically a fault.</li>
+    </ul>
+
+    <h3>Relationship to the research paper</h3>
+    <p>The IEEE paper reports the same filtered subset, cleaning decisions, statistics,
+    graphs and animation frames shown on the dashboard. The numbers on the dashboard
+    are read from the saved pipeline results, not typed by hand.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Home | {{ project_title }}{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>{{ project_title }}</h2>
+    <p class="meta">Topic ID: <strong>{{ topic_id }}</strong> &middot; Industrial Process and Waste &middot; Effluent Cooling Rates</p>
+
+    <h3>Engineering problem</h3>
+    <p>Treated wastewater leaves a plant at a different temperature than the water
+    that came in. Water temperature affects treatment processes and the water it
+    is released into. This project measures the temperature change between matched
+    <strong>influent</strong> (incoming) and <strong>effluent</strong> (outgoing)
+    samples taken at small wastewater package plants, and checks how that change
+    differs by season, plant and air temperature.</p>
+
+    <h3>Purpose of this application</h3>
+    <p>This web application runs a reproducible Python data pipeline on measured data
+    from <em>{{ dataset_name }}</em>. After you sign in, the research dashboard
+    shows the cleaned data summary, statistics, three graphs and two playable data
+    animations. A matching IEEE paper describes the same analysis.</p>
+
+    <p class="actions">
+        {% if current_user.is_authenticated %}
+            <a class="btn" href="{{ url_for('dashboard') }}">Open the dashboard</a>
+        {% else %}
+            <a class="btn" href="{{ url_for('login') }}">Sign In</a>
+            <a class="btn btn-light" href="{{ url_for('register') }}">Sign Up</a>
+        {% endif %}
+    </p>
+</section>
+{% endblock %}
